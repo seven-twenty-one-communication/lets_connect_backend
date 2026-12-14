@@ -1,0 +1,62 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: letsconnect-backend
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}
+    username: ${DB_USER}
+    password: ${DB_PASS}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 1
+    locations: classpath:db/migration
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+# Third-party providers are disabled until configured.
+agora:
+  app-id: ${AGORA_APP_ID:}
+  app-certificate: ${AGORA_APP_CERTIFICATE:}
+  token-expiration-in-seconds: 3600
+
+# Security / JWT
+jwt:
+  secret: ${JWT_SECRET:}
+  expiration-ms: 2592000000 # 30 days
+
+google:
+  play:
+    public-license-key: ${GOOGLE_PLAY_PUBLIC_LICENSE_KEY:}
+
+integrations:
+  mock:
+    otp: ${MOCK_OTP:false}
+    expose-debug-otp: ${MOCK_EXPOSE_DEBUG_OTP:false}
+    voice: ${MOCK_VOICE:false}
+    auto-accept-calls: ${MOCK_AUTO_ACCEPT_CALLS:false}
+    play-billing: ${MOCK_PLAY_BILLING:false}
+    seed-demo-hosts: ${MOCK_SEED_DEMO_HOSTS:false}
+    welcome-coins: ${MOCK_WELCOME_COINS:0}
+
+# Platform Commission
+platform:
+  commission-percentage: 40.0 # 40% platform cut, 60% listener earning

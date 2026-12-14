@@ -1,0 +1,33 @@
+# Local-only integration doubles. Do not activate the dev profile on a public deployment.
+spring:
+  datasource:
+    url: jdbc:h2:mem:connecto_dev;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+  flyway:
+    enabled: false
+
+jwt:
+  secret: local-development-only-jwt-secret-change-before-deploy-0123456789
+
+agora:
+  app-id: dev-mock-app-id
+  app-certificate: dev-mock-app-certificate
+
+integrations:
+  mock:
+    otp: true
+    expose-debug-otp: true
+    voice: true
+    auto-accept-calls: true
+    play-billing: true
+    seed-demo-hosts: true
+    welcome-coins: 50
